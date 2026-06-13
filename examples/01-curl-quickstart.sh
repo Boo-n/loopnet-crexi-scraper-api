@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# LoopNet + Crexi Scraper API - cURL quickstart.
+# LoopNet + Crexi Listings API - cURL quickstart.
 # Usage:
 #   export APIFY_TOKEN=<YOUR_APIFY_TOKEN>
 #   bash examples/01-curl-quickstart.sh

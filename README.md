@@ -1,4 +1,4 @@
-# LoopNet + Crexi Scraper API - Commercial Real Estate Listings Dataset
+# LoopNet + Crexi Listings API - Commercial Real Estate Market File
 
 Pull public commercial real estate listings from [LoopNet](https://www.loopnet.com) and [Crexi](https://www.crexi.com), then export one clean dataset for first-pass market scans, broker research, underwriting prep, CRM enrichment, or daily monitoring.
 
@@ -31,8 +31,8 @@ It is not trying to replace every enterprise CRE platform. It is designed for th
 
 | Need | Output |
 |---|---|
-| LoopNet scraper | Public LoopNet listing rows in a normalized schema |
-| Crexi scraper | Public Crexi listing rows in the same schema |
+| LoopNet listings data | Public LoopNet listing rows in a normalized schema |
+| Crexi listings data | Public Crexi listing rows in the same schema |
 | Commercial real estate API | JSON, CSV, Excel, Google Sheets, CRM, or database-ready records |
 | Cross-platform deduplication | `also_listed_on`, `also_listed_on_text`, and stable dedup keys |
 | Cap rate data API | Listed, implied, recomputed, or estimated cap-rate fields with provenance |
@@ -294,7 +294,7 @@ Watch the demo: [LoopNet + Crexi to one clean commercial real estate dataset](ht
 
 No. It is better to position it as a lightweight first-pass market-file workflow. It helps you collect, normalize, export, and monitor public on-market listings from LoopNet and Crexi. It does not replace every proprietary research, comp, ownership, lease, or analytics feature in an enterprise CRE platform.
 
-### Does it scrape broker emails and phones?
+### Does it return broker emails and phones?
 
 Only when the source publicly exposes them. The actor never invents broker contacts. Rows include broker fields and enrichment status so users can see what was available.
 
