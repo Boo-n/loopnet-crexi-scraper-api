@@ -35,22 +35,22 @@ run = client.actor("kazkn/commercial-real-estate-brokerage-intel").call(
 items = client.dataset(run["defaultDatasetId"]).list_items().items
 
 columns = [
-    "address_full",
+    "address",
     "source",
     "transaction_type",
     "asset_class",
-    "asking_price_usd",
-    "sqft",
+    "asking_amount_usd",
+    "building_size_sqft",
     "price_per_sqft",
-    "cap_rate_normalized",
+    "cap_rate",
     "days_on_market",
     "broker_name",
     "broker_company",
     "broker_phone",
     "broker_email",
     "listing_url",
-    "also_listed_on_text",
-    "enrichment_status",
+    "also_listed_on",
+    "is_cross_listed",
 ]
 
 with open("cre_google_sheets_export.csv", "w", newline="", encoding="utf-8") as f:

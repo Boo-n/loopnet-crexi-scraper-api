@@ -38,6 +38,6 @@ const { items } = await client.dataset(run.defaultDatasetId).listItems();
 console.log(`New listings in this monitoring run: ${items.length}`);
 for (const item of items.slice(0, 10)) {
   console.log(
-    `${item.source} | ${item.address_full ?? "unknown address"} | ${item.asset_class ?? ""} | ${item.listing_url}`,
+    `${item.source} | ${item.address ?? "unknown address"} | ${item.asset_class ?? ""} | ${item.listing_url}`,
   );
 }

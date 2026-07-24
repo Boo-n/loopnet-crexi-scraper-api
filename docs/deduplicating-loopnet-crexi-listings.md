@@ -19,16 +19,16 @@ The actor deduplicates by comparing normalized property signals:
 The output keeps one primary row and marks the other platform in:
 
 - `also_listed_on`
-- `also_listed_on_text`
+- `is_cross_listed`
 
 Example:
 
 ```json
 {
   "source": "crexi",
-  "address_full": "1234 Example Blvd, Dallas, TX 75201",
+  "address": "1234 Example Blvd, Dallas, TX 75201",
   "also_listed_on": ["loopnet"],
-  "also_listed_on_text": "loopnet"
+  "is_cross_listed": "yes"
 }
 ```
 

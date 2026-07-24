@@ -27,24 +27,29 @@ It is not a full enterprise CRE platform. That honesty matters because brokers, 
 
 ## Cost model
 
-The actor is usage-based:
+The actor is usage-based, with lower unit prices on higher Apify plans:
 
-- $0.05 per actor start
-- $5.00 per 1,000 returned listings
-- $3.00 per 1,000 detail-enriched listings
+- from $0.05 per actor start
+- from $5.00 per 1,000 returned listings
+- from $5.00 per 1,000 detail-enriched listings
+- from $0.001 per monitoring-enabled run
 
 That makes it useful for teams that need affordable first-pass scans without committing to a large subscription just to export public listing data.
+
+Check the live Actor Pricing tab for the exact price attached to your plan.
 
 ## Data completeness
 
 Public listing sites expose uneven data. One listing may have cap rate and broker contact fields. Another may only expose address, price, asset class, and URL.
 
-The actor keeps that distinction visible through provenance fields such as:
+The actor keeps unavailable values explicit in the public dataset rather than
+inventing them. Useful review fields include:
 
-- `cap_rate_source`
-- `noi_source`
-- `days_on_market_source`
-- `enrichment_status`
+- `cap_rate`
+- `noi`
+- `days_on_market`
+- `broker_phone`
+- `broker_email`
 
 Run the actor:
 

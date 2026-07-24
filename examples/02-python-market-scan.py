@@ -44,17 +44,16 @@ columns = [
     "source",
     "transaction_type",
     "listing_url",
-    "address_full",
+    "address",
     "asset_class",
-    "asking_price_usd",
-    "sqft",
-    "cap_rate_normalized",
-    "cap_rate_source",
+    "asking_amount_usd",
+    "building_size_sqft",
+    "cap_rate",
     "days_on_market",
     "broker_name",
     "broker_company",
-    "also_listed_on_text",
-    "enrichment_status",
+    "also_listed_on",
+    "is_cross_listed",
 ]
 
 with open("cre_market_scan.csv", "w", newline="", encoding="utf-8") as f:

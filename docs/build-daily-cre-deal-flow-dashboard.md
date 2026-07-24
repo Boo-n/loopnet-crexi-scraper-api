@@ -28,17 +28,17 @@ A useful CRE dashboard does not need to start with a large software project. A s
 - `scraped_at`
 - `source`
 - `listing_url`
-- `address_full`
+- `address`
 - `asset_class`
-- `asking_price_usd`
-- `sqft`
+- `asking_amount_usd`
+- `building_size_sqft`
 - `price_per_sqft`
-- `cap_rate_normalized`
+- `cap_rate`
 - `days_on_market`
 - `broker_name`
 - `broker_company`
-- `also_listed_on_text`
-- `enrichment_status`
+- `also_listed_on`
+- `is_cross_listed`
 
 ## Where to send the data
 

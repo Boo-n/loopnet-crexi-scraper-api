@@ -54,14 +54,14 @@ columns = [
     "broker_company",
     "broker_phone",
     "broker_email",
-    "address_full",
+    "address",
     "asset_class",
-    "asking_price_usd",
-    "cap_rate_normalized",
+    "asking_amount_usd",
+    "cap_rate",
     "days_on_market",
     "listing_url",
     "source",
-    "enrichment_status",
+    "broker_profile_url",
 ]
 
 with open("cre_broker_leads.csv", "w", newline="", encoding="utf-8") as f:

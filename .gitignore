@@ -7,3 +7,7 @@ __pycache__/
 cre_market_scan.csv
 cre_google_sheets_export.csv
 cre_broker_leads.csv
+manifest.sha256
+assets/cre-market-file-workflow.png
+assets/cre-market-file-workflow-v*.png
+assets/*.svg

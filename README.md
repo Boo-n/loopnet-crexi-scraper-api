@@ -1,13 +1,15 @@
-# LoopNet + Crexi Listings API - Commercial Real Estate Market File
+# LoopNet Scraper + Crexi Scraper API Examples for Commercial Real Estate
 
-Pull public commercial real estate listings from [LoopNet](https://www.loopnet.com) and [Crexi](https://www.crexi.com), then export one clean dataset for first-pass market scans, broker research, underwriting prep, CRM enrichment, or daily monitoring.
+Run a **LoopNet scraper**, a **Crexi scraper**, or both sources together through one Apify Actor. These GitHub examples turn public commercial real estate listings into a clean dataset for market scans, broker research, underwriting prep, CRM enrichment, or daily monitoring.
+
+[![LoopNet and Crexi listings become one broker-ready market file](./assets/cre-market-file-workflow-final.png)](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od)
 
 [![Run on Apify](https://img.shields.io/badge/Apify-Run%20Actor-1e88e5?logo=apify&logoColor=white)](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od)
 [![YouTube demo](https://img.shields.io/badge/Demo-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/TVAcUSzaS7w)
 [![Examples](https://img.shields.io/badge/API%20Examples-Python%20%7C%20Node%20%7C%20cURL-green)](./examples/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> This repository is a public integration and workflow hub for the [Commercial Real Estate Brokerage Intel Apify Actor](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od). It is built for developers, CRE brokers, analysts, investors, and operators who want structured listing intelligence without manually rebuilding spreadsheets from multiple portals.
+> This repository contains public API examples, workflows, documentation, and sample output for the [Commercial Real Estate Brokerage Intel Apify Actor](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od). It does not contain the private Actor source code.
 
 ## Why this exists
 
@@ -34,8 +36,8 @@ It is not trying to replace every enterprise CRE platform. It is designed for th
 | LoopNet listings data | Public LoopNet listing rows in a normalized schema |
 | Crexi listings data | Public Crexi listing rows in the same schema |
 | Commercial real estate API | JSON, CSV, Excel, Google Sheets, CRM, or database-ready records |
-| Cross-platform deduplication | `also_listed_on`, `also_listed_on_text`, and stable dedup keys |
-| Cap rate data API | Listed, implied, recomputed, or estimated cap-rate fields with provenance |
+| Cross-platform deduplication | `is_cross_listed`, `also_listed_on`, and stable source IDs |
+| Cap rate data API | A normalized `cap_rate` value when source data supports it, with unavailable values kept explicit |
 | Days-on-market data | `days_on_market` when the source exposes usable date signals |
 | CRE broker leads | Broker name, company, phone, and email when publicly exposed |
 | Daily monitoring | Emit only newly seen listings for a saved market scan |
@@ -116,6 +118,40 @@ export APIFY_TOKEN=<YOUR_APIFY_TOKEN>
 
 Get your token from [Apify Console](https://console.apify.com/account#/integrations).
 
+## LoopNet scraper API example
+
+Use the combined Actor as a LoopNet-only scraper by selecting only `loopnet`:
+
+```json
+{
+  "city": "Austin",
+  "state": "TX",
+  "sourcesEnabled": ["loopnet"],
+  "transactionTypes": ["sale"],
+  "assetClasses": ["office"],
+  "maxResultsPerSource": 100
+}
+```
+
+You can also paste an official LoopNet search or listing URL into `startUrls`. In URL mode, the URL determines the source and search criteria, so manual location and filter fields are ignored.
+
+## Crexi scraper API example
+
+Use the same Actor as a Crexi-only scraper by selecting only `crexi`:
+
+```json
+{
+  "city": "Miami",
+  "state": "FL",
+  "sourcesEnabled": ["crexi"],
+  "transactionTypes": ["sale"],
+  "assetClasses": ["retail"],
+  "maxResultsPerSource": 100
+}
+```
+
+Crexi is collected directly. You can also paste an official Crexi search or listing URL into `startUrls` to keep that page's source criteria.
+
 ## Python example
 
 ```python
@@ -171,47 +207,37 @@ Typical dataset columns include:
 | `source_listing_id` | Source-specific listing ID |
 | `listing_url` | Public listing URL |
 | `transaction_type` | `sale` or `lease` |
-| `address_full` | Normalized address text |
+| `address` | Source-exposed or normalized address text |
 | `city`, `state`, `zip` | Location fields when available |
 | `asset_class` | Office, retail, industrial, multifamily, land, hotel, mixed-use, specialty |
-| `asking_price_usd` | Sale asking price when exposed |
-| `lease_rate` / rent fields | Lease rent fields when exposed by the source |
-| `sqft` | Building or listing square footage when available |
-| `cap_rate_listed` | Source-listed cap rate |
-| `cap_rate_normalized` | Comparable cap rate field |
-| `cap_rate_source` | Declared, recomputed, implied, or estimated |
-| `noi_usd` | NOI value used for cap-rate calculations |
-| `noi_source` | Declared, implied, or estimated |
+| `asking_price_or_rent` | Source display value for sale price or lease rent |
+| `asking_amount_usd` | Comparable numeric amount when the source value is USD or conversion is proven |
+| `building_size_sqft` | Building size in square feet when available |
+| `cap_rate` | Source-listed value or a comparable rate calculated from source-declared NOI and asking price |
+| `noi` | Source-declared NOI when public; `not public` otherwise |
 | `days_on_market` | Days on market when a usable listing date exists |
 | `broker_name` | Broker name when public |
 | `broker_company` | Brokerage company when public |
 | `broker_phone` | Broker phone when public |
 | `broker_email` | Broker email when public |
 | `also_listed_on` | Other source where the same property appears |
-| `enrichment_status` | Whether a row is search-only, detail-enriched, or broker-limited |
+| `is_cross_listed` | Whether the property appears on both supported sources |
 
 See [`sample-data/example-output.json`](./sample-data/example-output.json) and [`sample-data/dallas-market-file-sample.csv`](./sample-data/dallas-market-file-sample.csv) for example rows.
+The fictional `cap_rate` and `noi` values illustrate only source-supported data; model-only estimates are not published as facts.
 
 ## Pricing examples
 
-The actor uses pay-per-event pricing on Apify:
+The actor uses pay-per-event pricing on Apify. Higher Apify plans receive lower unit prices:
 
-| Event | Cost |
+| Event | Price from |
 |---|---:|
-| Actor start | $0.05 per run |
-| Result | $5.00 per 1,000 returned listings |
-| Listing detail enrichment | $3.00 per 1,000 enriched listings |
+| Actor start | From $0.05 per run |
+| Result | From $5.00 per 1,000 returned listings |
+| Listing detail enrichment | From $5.00 per 1,000 enriched listings |
+| Monitoring mode | From $0.001 per enabled run |
 
-Example run costs:
-
-| Scenario | Approx. cost |
-|---|---:|
-| 100 listings, no details | $0.55 |
-| 1,000 listings, no details | $5.05 |
-| 1,000 listings with details | $8.05 |
-| 5,000 listings, no details | $25.05 |
-
-Apify also gives new users free monthly platform credits, which are useful for testing small market scans.
+See the Actor's live [Pricing tab](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od) for the exact price attached to your Apify plan.
 
 ## Practical workflows
 
