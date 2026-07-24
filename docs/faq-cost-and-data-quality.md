@@ -36,7 +36,7 @@ The actor is usage-based, with lower unit prices on higher Apify plans:
 
 That makes it useful for teams that need affordable first-pass scans without committing to a large subscription just to export public listing data.
 
-Check the live Actor Pricing tab for the exact price attached to your plan.
+Check the live Actor [Pricing tab](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/pricing?fpr=8fp2od) for the exact price attached to your plan.
 
 ## Data completeness
 

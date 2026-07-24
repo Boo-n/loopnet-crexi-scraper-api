@@ -11,6 +11,8 @@ Run a **LoopNet scraper**, a **Crexi scraper**, or both sources together through
 
 > This repository contains public API examples, workflows, documentation, and sample output for the [Commercial Real Estate Brokerage Intel Apify Actor](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od). It does not contain the private Actor source code.
 
+**Explore on Apify:** [Run Actor](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od) · [Input](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/input-schema?fpr=8fp2od) · [Output](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/output-schema?fpr=8fp2od) · [Pricing](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/pricing?fpr=8fp2od) · [API](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/api/python?fpr=8fp2od) · [Examples](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/examples?fpr=8fp2od) · [Support](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/issues/open?fpr=8fp2od)
+
 ## Why this exists
 
 Commercial real estate teams often start research in two tabs: LoopNet and Crexi.
@@ -237,7 +239,7 @@ The actor uses pay-per-event pricing on Apify. Higher Apify plans receive lower 
 | Listing detail enrichment | From $5.00 per 1,000 enriched listings |
 | Monitoring mode | From $0.001 per enabled run |
 
-See the Actor's live [Pricing tab](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od) for the exact price attached to your Apify plan.
+See the Actor's live [Pricing tab](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/pricing?fpr=8fp2od) for the exact price attached to your Apify plan.
 
 ## Practical workflows
 
@@ -308,7 +310,12 @@ Watch the demo: [LoopNet + Crexi to one clean commercial real estate dataset](ht
 ## Related links
 
 - [Commercial Real Estate Brokerage Intel on Apify](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od)
-- [Actor API documentation](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od/api)
+- [Actor input schema](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/input-schema?fpr=8fp2od)
+- [Actor output schema](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/output-schema?fpr=8fp2od)
+- [Live pricing](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/pricing?fpr=8fp2od)
+- [Python API documentation](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/api/python?fpr=8fp2od)
+- [Ready-made Actor examples](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/examples?fpr=8fp2od)
+- [Actor support and issues](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/issues/open?fpr=8fp2od)
 - [Apify platform](https://www.apify.com?fpr=8fp2od)
 - [LoopNet](https://www.loopnet.com)
 - [Crexi](https://www.crexi.com)
@@ -322,7 +329,7 @@ No. It is better to position it as a lightweight first-pass market-file workflow
 
 ### Does it return broker emails and phones?
 
-Only when the source publicly exposes them. The actor never invents broker contacts. Rows include broker fields and enrichment status so users can see what was available.
+Only when the source publicly exposes them. The actor never invents broker contacts. Rows keep unavailable broker fields explicit so users can see what was publicly discoverable.
 
 ### Can I use this as a commercial real estate API?
 
@@ -339,6 +346,7 @@ No public listing source is perfectly complete. Some rows are search-only, some 
 ## Support
 
 - Open an issue in this repo for integration examples, feature requests, or documentation gaps.
+- Open an [issue on Apify](https://apify.com/kazkn/commercial-real-estate-brokerage-intel/issues/open?fpr=8fp2od) for Actor runs, source behavior, or product support.
 - Run the actor on Apify: [commercial-real-estate-brokerage-intel](https://apify.com/kazkn/commercial-real-estate-brokerage-intel?fpr=8fp2od)
 
 Built by [KazKN](https://apify.com/kazkn).

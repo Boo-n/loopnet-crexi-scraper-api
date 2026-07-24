@@ -10,6 +10,13 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ACTOR_BASE = "https://apify.com/kazkn/commercial-real-estate-brokerage-intel"
+REFERRAL = "?fpr=8fp2od"
+PAGES_URL = "https://boo-n.github.io/loopnet-crexi-listings-api/"
+SOCIAL_IMAGE_URL = (
+    "https://raw.githubusercontent.com/Boo-n/loopnet-crexi-listings-api/"
+    "main/assets/cre-market-file-workflow-final.png"
+)
 
 PUBLIC_FIELDS = {
     "address",
@@ -97,6 +104,78 @@ def validate_readme() -> None:
     missing = [value for value in required if value not in readme]
     assert not missing, f"README is missing required discovery copy: {missing}"
 
+    actor_links = (
+        f"{ACTOR_BASE}/input-schema{REFERRAL}",
+        f"{ACTOR_BASE}/output-schema{REFERRAL}",
+        f"{ACTOR_BASE}/pricing{REFERRAL}",
+        f"{ACTOR_BASE}/api/python{REFERRAL}",
+        f"{ACTOR_BASE}/examples{REFERRAL}",
+        f"{ACTOR_BASE}/issues/open{REFERRAL}",
+    )
+    missing_actor_links = [value for value in actor_links if value not in readme]
+    assert not missing_actor_links, (
+        f"README is missing useful Apify Actor links: {missing_actor_links}"
+    )
+    assert "enrichment status" not in readme.lower(), (
+        "README must not promise the deprecated enrichment status field"
+    )
+
+    deep_link_pattern = re.compile(
+        rf"{re.escape(ACTOR_BASE)}/"
+        r"(?:input-schema|output-schema|pricing|api/python|examples|issues/open)"
+        rf"(?!{re.escape(REFERRAL)})"
+    )
+    deep_link_files = (
+        ROOT / "README.md",
+        ROOT / "docs" / "faq-cost-and-data-quality.md",
+        ROOT / "index.html",
+    )
+    plain_deep_links = [
+        str(path.relative_to(ROOT))
+        for path in deep_link_files
+        if deep_link_pattern.search(path.read_text(encoding="utf-8"))
+    ]
+    assert not plain_deep_links, (
+        f"Unaffiliated Apify deep links remain in: {plain_deep_links}"
+    )
+
+
+def validate_pages_discovery() -> None:
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    required_meta = (
+        f'<link rel="canonical" href="{PAGES_URL}">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:title" content="LoopNet Scraper + Crexi Scraper API Examples">',
+        f'<meta property="og:url" content="{PAGES_URL}">',
+        f'<meta property="og:image" content="{SOCIAL_IMAGE_URL}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<script type="application/ld+json">',
+    )
+    missing_meta = [value for value in required_meta if value not in page]
+    assert not missing_meta, f"GitHub Pages is missing discovery metadata: {missing_meta}"
+
+    json_ld_match = re.search(
+        r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>',
+        page,
+        re.DOTALL,
+    )
+    assert json_ld_match, "GitHub Pages JSON-LD is missing"
+    json_ld = json.loads(json_ld_match.group(1))
+    assert json_ld["@context"] == "https://schema.org"
+    assert json_ld["@type"] == "SoftwareApplication"
+    assert json_ld["url"] == PAGES_URL
+    assert ACTOR_BASE in json_ld["sameAs"]
+    assert "aggregateRating" not in json_ld
+    assert "offers" not in json_ld
+
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    assert "User-agent: *" in robots
+    assert "Allow: /" in robots
+    assert f"Sitemap: {PAGES_URL}sitemap.xml" in robots
+
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    assert f"<loc>{PAGES_URL}</loc>" in sitemap
+
 
 def validate_deprecated_fields() -> None:
     violations: list[str] = []
@@ -148,6 +227,7 @@ def validate_asset() -> None:
 
 def main() -> None:
     validate_readme()
+    validate_pages_discovery()
     validate_deprecated_fields()
     validate_samples()
     validate_asset()
